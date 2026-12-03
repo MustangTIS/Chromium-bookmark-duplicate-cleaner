@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html>
 <head>
   <meta charset="utf-8">
-  <title>重複ブックマーク・マネージャー</title>
+  <title data-i18n="pageTitle">重複ブックマーク・マネージャー</title>
   <style>
     body { font-family: sans-serif; margin: 20px; background: #f4f6f9; color: #333; }
     .container { max-width: 1000px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
@@ -25,23 +25,23 @@
 </head>
 <body>
   <div class="container">
-    <h2>重複ブックマーク・マネージャー</h2>
+    <h2 data-i18n="pageTitle">重複ブックマーク・マネージャー</h2>
     <div class="toolbar">
-      <button id="scan-btn">重複をスキャンする</button>
-      <button id="delete-selected-btn" class="danger">チェックした項目を削除</button>
-      <button id="auto-clean-btn" class="warning">一括自動整理（古い方を自動削除）</button>
-      <button id="clean-urls-btn" style="background-color: #17a2b8; color: white;">YouTube等のURLを綺麗に掃除</button>
-      <button id="toggle-replace-btn" style="background-color: #6f42c1; color: white;">URLを置換</button>
-      <button id="backup-btn" class="success">現在の全ブックマークをバックアップ</button>
+      <button id="scan-btn" data-i18n="btnScan">重複をスキャンする</button>
+      <button id="delete-selected-btn" class="danger" data-i18n="btnDeleteSelected">チェックした項目を削除</button>
+      <button id="auto-clean-btn" class="warning" data-i18n="btnAutoClean">一括自動整理（古い方を自動削除）</button>
+      <button id="clean-urls-btn" style="background-color: #17a2b8; color: white;" data-i18n="btnCleanUrls">YouTube等のURLを綺麗に掃除</button>
+      <button id="toggle-replace-btn" style="background-color: #6f42c1; color: white;" data-i18n="btnToggleReplace">URLを置換</button>
+      <button id="backup-btn" class="success" data-i18n="btnBackup">現在の全ブックマークをバックアップ</button>
     </div>
 
     <!-- ▼ 最初は非表示にしておき、「URLを置換」ボタンで表示するパネル -->
     <div id="replace-panel" style="display: none; margin-bottom: 20px; padding: 12px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 6px;">
       <div class="toolbar" style="margin-bottom: 0;">
-        <input type="text" id="replace-from" placeholder="置換前（例: twitter.com）" style="padding: 8px 10px; font-size: 14px; border: 1px solid #ccc; border-radius: 4px; width: 220px;">
+        <input type="text" id="replace-from" data-i18n-placeholder="placeholderReplaceFrom" placeholder="置換前（例: twitter.com）" style="padding: 8px 10px; font-size: 14px; border: 1px solid #ccc; border-radius: 4px; width: 220px;">
         <span>→</span>
-        <input type="text" id="replace-to" placeholder="置換後（例: x.com）" style="padding: 8px 10px; font-size: 14px; border: 1px solid #ccc; border-radius: 4px; width: 220px;">
-        <button id="preview-replace-btn" style="background-color: #6f42c1; color: white;">対象を一覧表示</button>
+        <input type="text" id="replace-to" data-i18n-placeholder="placeholderReplaceTo" placeholder="置換後（例: x.com）" style="padding: 8px 10px; font-size: 14px; border: 1px solid #ccc; border-radius: 4px; width: 220px;">
+        <button id="preview-replace-btn" style="background-color: #6f42c1; color: white;" data-i18n="btnPreviewReplace">対象を一覧表示</button>
       </div>
     </div>
     <div id="status-msg"></div>

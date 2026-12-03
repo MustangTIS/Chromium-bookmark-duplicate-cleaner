@@ -1,0 +1,167 @@
+{
+  "appName": {
+    "message": "Chromium Bookmark Duplicate Cleaner"
+  },
+  "appDesc": {
+    "message": "大量の重複ブックマークをYouTubeのURL正規化対応で賢く整理します"
+  },
+  "actionTitle": {
+    "message": "重複ブックマークマネージャーを開く"
+  },
+  "pageTitle": {
+    "message": "重複ブックマーク・マネージャー"
+  },
+  "btnScan": {
+    "message": "重複をスキャンする"
+  },
+  "btnDeleteSelected": {
+    "message": "チェックした項目を削除"
+  },
+  "btnAutoClean": {
+    "message": "一括自動整理（古い方を自動削除）"
+  },
+  "btnCleanUrls": {
+    "message": "YouTube等のURLを綺麗に掃除"
+  },
+  "btnToggleReplace": {
+    "message": "URLを置換"
+  },
+  "btnBackup": {
+    "message": "現在の全ブックマークをバックアップ"
+  },
+  "placeholderReplaceFrom": {
+    "message": "置換前（例: twitter.com）"
+  },
+  "placeholderReplaceTo": {
+    "message": "置換後（例: x.com）"
+  },
+  "btnPreviewReplace": {
+    "message": "対象を一覧表示"
+  },
+  "statusScanning": {
+    "message": "ブックマークをスキャン中..."
+  },
+  "statusDuplicatesFound": {
+    "message": "重複グループ: $COUNT$件 見つかりました。",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "groupDuplicateCount": {
+    "message": "($COUNT$件の重複)",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "untitledBookmark": {
+    "message": "無題"
+  },
+  "unknownDate": {
+    "message": "不明"
+  },
+  "labelDateAdded": {
+    "message": "追加日: $DATE$",
+    "placeholders": {
+      "date": { "content": "$1" }
+    }
+  },
+  "linkSelectAll": {
+    "message": "すべて選択"
+  },
+  "linkDeselectAll": {
+    "message": "すべて解除"
+  },
+  "linkKeepNewest": {
+    "message": "最新1件だけ残して他を選択"
+  },
+  "alertNoItemsCheckedDelete": {
+    "message": "削除する項目がチェックされていません。"
+  },
+  "confirmDeleteSelected": {
+    "message": "選択された $COUNT$ 件のブックマークを削除しますか？",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "alertDeleteComplete": {
+    "message": "削除が完了しました。"
+  },
+  "confirmAutoClean": {
+    "message": "【自動整理】すべての重複グループにおいて、「一番古いもの（最初に追加されたもの）」を1つだけ残し、残りの重複をすべて自動で削除します。よろしいですか？"
+  },
+  "alertAutoCleanComplete": {
+    "message": "$COUNT$件の重複ブックマークを自動削除しました。",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "confirmCleanUrls": {
+    "message": "【URLクリーンアップ】全ブックマークを走査し、YouTubeの不要なパラメータ（再生位置やトラッキング等）や不要なハッシュがついているものを、スッキリした基本URLに一括で書き換えます。\n\n実行前に「現在の全ブックマークをバックアップ」を取ることをおすすめします。よろしいですか？"
+  },
+  "statusCleaningUrls": {
+    "message": "ブックマークのURLをクリーンアップ中..."
+  },
+  "statusCleanUrlsComplete": {
+    "message": "クリーンアップ完了: $COUNT$件のURLを綺麗に整えました。",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "alertCleanUrlsComplete": {
+    "message": "$COUNT$件のブックマークURLをクリーンアップしました！",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "alertReplaceFromEmpty": {
+    "message": "「置換前」の文字列を入力してください。"
+  },
+  "alertReplaceSame": {
+    "message": "「置換前」と「置換後」が同じです。"
+  },
+  "statusReplaceNotFound": {
+    "message": "「$QUERY$」を含む書き換え対象のブックマークは見つかりませんでした。",
+    "placeholders": {
+      "query": { "content": "$1" }
+    }
+  },
+  "statusReplaceFound": {
+    "message": "置換候補: $COUNT$ 件見つかりました（変換しないものはチェックを外してください）。",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "btnExecReplaceSelected": {
+    "message": "チェックした項目を一括置換"
+  },
+  "labelBefore": {
+    "message": "変更前: "
+  },
+  "labelAfter": {
+    "message": "変更後: "
+  },
+  "alertNoItemsCheckedReplace": {
+    "message": "置換する項目がチェックされていません。"
+  },
+  "confirmReplaceSelected": {
+    "message": "チェックされた $COUNT$ 件のブックマークURLを置換しますか？\n実行前のバックアップをおすすめします。",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "statusReplacingUrls": {
+    "message": "選択されたURLを置換中..."
+  },
+  "statusReplaceComplete": {
+    "message": "URL置換完了: $COUNT$ 件のURLを更新しました。",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "alertReplaceComplete": {
+    "message": "$COUNT$ 件のブックマークURLを置換しました！",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  }
+}

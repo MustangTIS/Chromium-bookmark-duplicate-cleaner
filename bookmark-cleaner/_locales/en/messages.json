@@ -1,0 +1,167 @@
+{
+  "appName": {
+    "message": "Chromium Bookmark Duplicate Cleaner"
+  },
+  "appDesc": {
+    "message": "Smartly organize and remove duplicate bookmarks with YouTube URL normalization support."
+  },
+  "actionTitle": {
+    "message": "Open Duplicate Bookmark Manager"
+  },
+  "pageTitle": {
+    "message": "Duplicate Bookmark Manager"
+  },
+  "btnScan": {
+    "message": "Scan Duplicates"
+  },
+  "btnDeleteSelected": {
+    "message": "Delete Checked Items"
+  },
+  "btnAutoClean": {
+    "message": "Auto-Clean (Keep Oldest)"
+  },
+  "btnCleanUrls": {
+    "message": "Clean YouTube & Tracking URLs"
+  },
+  "btnToggleReplace": {
+    "message": "Replace URLs"
+  },
+  "btnBackup": {
+    "message": "Backup All Bookmarks"
+  },
+  "placeholderReplaceFrom": {
+    "message": "Find (e.g. twitter.com)"
+  },
+  "placeholderReplaceTo": {
+    "message": "Replace with (e.g. x.com)"
+  },
+  "btnPreviewReplace": {
+    "message": "Preview Matches"
+  },
+  "statusScanning": {
+    "message": "Scanning bookmarks..."
+  },
+  "statusDuplicatesFound": {
+    "message": "Duplicate groups found: $COUNT$",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "groupDuplicateCount": {
+    "message": "($COUNT$ duplicates)",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "untitledBookmark": {
+    "message": "Untitled"
+  },
+  "unknownDate": {
+    "message": "Unknown"
+  },
+  "labelDateAdded": {
+    "message": "Added: $DATE$",
+    "placeholders": {
+      "date": { "content": "$1" }
+    }
+  },
+  "linkSelectAll": {
+    "message": "Select All"
+  },
+  "linkDeselectAll": {
+    "message": "Deselect All"
+  },
+  "linkKeepNewest": {
+    "message": "Keep Newest Only"
+  },
+  "alertNoItemsCheckedDelete": {
+    "message": "No items are checked for deletion."
+  },
+  "confirmDeleteSelected": {
+    "message": "Delete the $COUNT$ selected bookmarks?",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "alertDeleteComplete": {
+    "message": "Deletion complete."
+  },
+  "confirmAutoClean": {
+    "message": "[Auto-Clean] For every duplicate group, this will keep only the oldest bookmark (first added) and automatically delete all other duplicates. Continue?"
+  },
+  "alertAutoCleanComplete": {
+    "message": "Automatically deleted $COUNT$ duplicate bookmarks.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "confirmCleanUrls": {
+    "message": "[URL Cleanup] Scan all bookmarks and strip unnecessary YouTube parameters (timestamps, tracking, playlists) to clean base URLs.\n\nWe recommend clicking 'Backup All Bookmarks' first. Continue?"
+  },
+  "statusCleaningUrls": {
+    "message": "Cleaning bookmark URLs..."
+  },
+  "statusCleanUrlsComplete": {
+    "message": "Cleanup complete: Normalized $COUNT$ URLs.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "alertCleanUrlsComplete": {
+    "message": "Cleaned up $COUNT$ bookmark URLs!",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "alertReplaceFromEmpty": {
+    "message": "Please enter the text to find."
+  },
+  "alertReplaceSame": {
+    "message": "The 'Find' and 'Replace with' values are identical."
+  },
+  "statusReplaceNotFound": {
+    "message": "No bookmarks found containing \"$QUERY$\".",
+    "placeholders": {
+      "query": { "content": "$1" }
+    }
+  },
+  "statusReplaceFound": {
+    "message": "Candidates found: $COUNT$ (uncheck any items you do not want to modify).",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "btnExecReplaceSelected": {
+    "message": "Replace Checked Items"
+  },
+  "labelBefore": {
+    "message": "Before: "
+  },
+  "labelAfter": {
+    "message": "After: "
+  },
+  "alertNoItemsCheckedReplace": {
+    "message": "No items are checked for replacement."
+  },
+  "confirmReplaceSelected": {
+    "message": "Replace URLs for the $COUNT$ checked bookmarks?\nWe recommend creating a backup before proceeding.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "statusReplacingUrls": {
+    "message": "Replacing selected URLs..."
+  },
+  "statusReplaceComplete": {
+    "message": "URL replacement complete: Updated $COUNT$ URLs.",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "alertReplaceComplete": {
+    "message": "Replaced $COUNT$ bookmark URLs!",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  }
+}

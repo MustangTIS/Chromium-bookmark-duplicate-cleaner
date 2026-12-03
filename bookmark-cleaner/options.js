@@ -1,3 +1,33 @@
+// i18n ヘルパー関数
+function t(key, substitutions) {
+  return chrome.i18n.getMessage(key, substitutions) || key;
+}
+
+// HTMLの静的な文言を現在のロケールに置換
+function applyI18n() {
+  document.documentElement.lang = chrome.i18n.getUILanguage();
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const msg = chrome.i18n.getMessage(el.dataset.i18n);
+    if (msg) el.textContent = msg;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const msg = chrome.i18n.getMessage(el.dataset.i18nPlaceholder);
+    if (msg) el.placeholder = msg;
+  });
+}
+
+// HTMLエスケープ用ヘルパー（タイトルやURLに記号が含まれる場合の表示崩れ防止）
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+document.addEventListener('DOMContentLoaded', applyI18n);
+
 // すべてのブックマークをフラットな配列で取得
 function getAllBookmarks(node, list = []) {
   if (node.url) {
@@ -43,7 +73,7 @@ document.getElementById('scan-btn').addEventListener('click', runScan);
 async function runScan() {
   const statusMsg = document.getElementById('status-msg');
   const resultsArea = document.getElementById('results-area');
-  statusMsg.textContent = 'ブックマークをスキャン中...';
+  statusMsg.textContent = t('statusScanning');
   resultsArea.innerHTML = '';
 
   const tree = await chrome.bookmarks.getTree();
@@ -58,7 +88,7 @@ async function runScan() {
 
   const duplicates = Object.entries(map).filter(([url, items]) => items.length > 1);
 
-  statusMsg.textContent = `重複グループ: ${duplicates.length}件 見つかりました。`;
+  statusMsg.textContent = t('statusDuplicatesFound', [String(duplicates.length)]);
 
   if (duplicates.length === 0) return;
 
@@ -69,19 +99,20 @@ async function runScan() {
     const groupDiv = document.createElement('div');
     groupDiv.className = 'group';
 
-    let html = `<div class="group-url">${url} (${items.length}件の重複)</div>`;
+    let html = `<div class="group-url">${escapeHtml(url)} ${escapeHtml(t('groupDuplicateCount', [String(items.length)]))}</div>`;
 
     items.forEach((item, index) => {
-      const dateStr = item.dateAdded ? new Date(item.dateAdded).toLocaleString() : '不明';
+      const dateStr = item.dateAdded ? new Date(item.dateAdded).toLocaleString() : t('unknownDate');
       // デフォルトで「一番古いもの以外」にチェックを入れておく（自動整理の目安用にも便利）
       const isChecked = index > 0 ? 'checked' : '';
+      const displayTitle = item.title || t('untitledBookmark');
 
       html += `
         <div class="item">
           <div class="item-info">
-            <input type="checkbox" class="target-chk" data-id="${item.id}" id="chk-${item.id}" ${isChecked}>
-            <label for="chk-${item.id}"><strong>[${item.title || '無題'}]</strong></label>
-            <span class="meta">追加日: ${dateStr}</span>
+            <input type="checkbox" class="target-chk" data-id="${escapeHtml(item.id)}" id="chk-${escapeHtml(item.id)}" ${isChecked}>
+            <label for="chk-${escapeHtml(item.id)}"><strong>[${escapeHtml(displayTitle)}]</strong></label>
+            <span class="meta">${escapeHtml(t('labelDateAdded', [dateStr]))}</span>
           </div>
         </div>
       `;
@@ -90,9 +121,9 @@ async function runScan() {
     // グループごとの一括選択ヘルパー
     html += `
       <div class="group-actions">
-        <a class="select-all-in-group">すべて選択</a>
-        <a class="deselect-all-in-group">すべて解除</a>
-        <a class="keep-newest-in-group">最新1件だけ残して他を選択</a>
+        <a class="select-all-in-group">${escapeHtml(t('linkSelectAll'))}</a>
+        <a class="deselect-all-in-group">${escapeHtml(t('linkDeselectAll'))}</a>
+        <a class="keep-newest-in-group">${escapeHtml(t('linkKeepNewest'))}</a>
       </div>
     `;
 
@@ -121,11 +152,11 @@ async function runScan() {
 document.getElementById('delete-selected-btn').addEventListener('click', async () => {
   const checkedBoxes = document.querySelectorAll('.target-chk:checked');
   if (checkedBoxes.length === 0) {
-    alert('削除する項目がチェックされていません。');
+    alert(t('alertNoItemsCheckedDelete'));
     return;
   }
 
-  if (!confirm(`選択された ${checkedBoxes.length} 件のブックマークを削除しますか？`)) return;
+  if (!confirm(t('confirmDeleteSelected', [String(checkedBoxes.length)]))) return;
 
   const idsToRemove = Array.from(checkedBoxes).map(cb => cb.dataset.id);
 
@@ -133,13 +164,13 @@ document.getElementById('delete-selected-btn').addEventListener('click', async (
     await chrome.bookmarks.remove(id);
   }
 
-  alert('削除が完了しました。');
+  alert(t('alertDeleteComplete'));
   runScan(); // 再スキャンして画面を更新
 });
 
 // 2. 一括自動整理（各グループで一番古いものを残し、他を自動で一括削除）
 document.getElementById('auto-clean-btn').addEventListener('click', async () => {
-  if (!confirm('【自動整理】すべての重複グループにおいて、「一番古いもの（最初に追加されたもの）」を1つだけ残し、残りの重複をすべて自動で削除します。よろしいですか？')) {
+  if (!confirm(t('confirmAutoClean'))) {
     return;
   }
 
@@ -168,7 +199,7 @@ document.getElementById('auto-clean-btn').addEventListener('click', async () => 
     }
   }
 
-  alert(`${removedCount}件の重複ブックマークを自動削除しました。`);
+  alert(t('alertAutoCleanComplete', [String(removedCount)]));
   runScan();
 });
 
@@ -188,12 +219,12 @@ document.getElementById('backup-btn').addEventListener('click', async () => {
 
 // 4. YouTube等の不要なパラメータやハッシュを削除してURLを綺麗にクリーンアップする機能
 document.getElementById('clean-urls-btn').addEventListener('click', async () => {
-  if (!confirm('【URLクリーンアップ】全ブックマークを走査し、YouTubeの不要なパラメータ（再生位置やトラッキング等）や不要なハッシュがついているものを、スッキリした基本URLに一括で書き換えます。\n\n実行前に「現在の全ブックマークをバックアップ」を取ることをおすすめします。よろしいですか？')) {
+  if (!confirm(t('confirmCleanUrls'))) {
     return;
   }
 
   const statusMsg = document.getElementById('status-msg');
-  statusMsg.textContent = 'ブックマークのURLをクリーンアップ中...';
+  statusMsg.textContent = t('statusCleaningUrls');
 
   const tree = await chrome.bookmarks.getTree();
   const allBookmarks = getAllBookmarks(tree[0]);
@@ -209,13 +240,13 @@ document.getElementById('clean-urls-btn').addEventListener('click', async () => 
         await chrome.bookmarks.update(b.id, { url: cleanedUrl });
         updatedCount++;
       } catch (e) {
-        console.error(`更新失敗 (ID: ${b.id}, URL: ${b.url}):`, e);
+        console.error(`Update failed (ID: ${b.id}, URL: ${b.url}):`, e);
       }
     }
   }
 
-  statusMsg.textContent = `クリーンアップ完了: ${updatedCount}件のURLを綺麗に整えました。`;
-  alert(`${updatedCount}件のブックマークURLをクリーンアップしました！`);
+  statusMsg.textContent = t('statusCleanUrlsComplete', [String(updatedCount)]);
+  alert(t('alertCleanUrlsComplete', [String(updatedCount)]));
 
   // 必要に応じて自動で再スキャンを走らせる
   runScan();
@@ -240,11 +271,11 @@ document.getElementById('preview-replace-btn').addEventListener('click', async (
   const resultsArea = document.getElementById('results-area');
 
   if (!fromStr) {
-    alert('「置換前」の文字列を入力してください。');
+    alert(t('alertReplaceFromEmpty'));
     return;
   }
   if (fromStr === toStr) {
-    alert('「置換前」と「置換後」が同じです。');
+    alert(t('alertReplaceSame'));
     return;
   }
 
@@ -264,37 +295,38 @@ document.getElementById('preview-replace-btn').addEventListener('click', async (
   resultsArea.innerHTML = '';
 
   if (targets.length === 0) {
-    statusMsg.textContent = `「${fromStr}」を含む書き換え対象のブックマークは見つかりませんでした。`;
+    statusMsg.textContent = t('statusReplaceNotFound', [fromStr]);
     return;
   }
 
-  statusMsg.textContent = `置換候補: ${targets.length} 件見つかりました（変換しないものはチェックを外してください）。`;
+  statusMsg.textContent = t('statusReplaceFound', [String(targets.length)]);
 
   const panelDiv = document.createElement('div');
   panelDiv.className = 'group';
 
   let html = `
     <div style="margin-bottom: 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-      <button id="exec-replace-selected-btn" style="background-color: #6f42c1; color: white;">チェックした項目を一括置換</button>
+      <button id="exec-replace-selected-btn" style="background-color: #6f42c1; color: white;">${escapeHtml(t('btnExecReplaceSelected'))}</button>
       <span class="group-actions" style="margin-top: 0;">
-        <a id="replace-select-all">すべて選択</a>
-        <a id="replace-deselect-all">すべて解除</a>
+        <a id="replace-select-all">${escapeHtml(t('linkSelectAll'))}</a>
+        <a id="replace-deselect-all">${escapeHtml(t('linkDeselectAll'))}</a>
       </span>
     </div>
   `;
 
   targets.forEach((item, idx) => {
+    const displayTitle = item.title || t('untitledBookmark');
     html += `
       <div class="item">
         <div class="item-info" style="flex-direction: column; align-items: flex-start; gap: 4px;">
           <div>
             <input type="checkbox" class="replace-target-chk" id="rep-chk-${idx}"
-              data-id="${item.id}" data-new-url="${encodeURIComponent(item.newUrl)}" checked>
-            <label for="rep-chk-${idx}"><strong>[${item.title || '無題'}]</strong></label>
+              data-id="${escapeHtml(item.id)}" data-new-url="${encodeURIComponent(item.newUrl)}" checked>
+            <label for="rep-chk-${idx}"><strong>[${escapeHtml(displayTitle)}]</strong></label>
           </div>
           <div class="meta" style="padding-left: 22px; word-break: break-all;">
-            変更前: ${item.oldUrl}<br>
-            変更後: <strong>${item.newUrl}</strong>
+            ${escapeHtml(t('labelBefore'))}${escapeHtml(item.oldUrl)}<br>
+            ${escapeHtml(t('labelAfter'))}<strong>${escapeHtml(item.newUrl)}</strong>
           </div>
         </div>
       </div>
@@ -316,15 +348,15 @@ document.getElementById('preview-replace-btn').addEventListener('click', async (
   panelDiv.querySelector('#exec-replace-selected-btn').addEventListener('click', async () => {
     const checked = Array.from(checkboxes).filter(cb => cb.checked);
     if (checked.length === 0) {
-      alert('置換する項目がチェックされていません。');
+      alert(t('alertNoItemsCheckedReplace'));
       return;
     }
 
-    if (!confirm(`チェックされた ${checked.length} 件のブックマークURLを置換しますか？\n実行前のバックアップをおすすめします。`)) {
+    if (!confirm(t('confirmReplaceSelected', [String(checked.length)]))) {
       return;
     }
 
-    statusMsg.textContent = '選択されたURLを置換中...';
+    statusMsg.textContent = t('statusReplacingUrls');
     let updatedCount = 0;
 
     for (const cb of checked) {
@@ -334,12 +366,12 @@ document.getElementById('preview-replace-btn').addEventListener('click', async (
         await chrome.bookmarks.update(id, { url: newUrl });
         updatedCount++;
       } catch (e) {
-        console.error(`置換失敗 (ID: ${id}, URL: ${newUrl}):`, e);
+        console.error(`Replace failed (ID: ${id}, URL: ${newUrl}):`, e);
       }
     }
 
-    statusMsg.textContent = `URL置換完了: ${updatedCount} 件のURLを更新しました。`;
-    alert(`${updatedCount} 件のブックマークURLを置換しました！`);
+    statusMsg.textContent = t('statusReplaceComplete', [String(updatedCount)]);
+    alert(t('alertReplaceComplete', [String(updatedCount)]));
     runScan();
   });
 });
