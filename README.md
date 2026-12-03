@@ -1,25 +1,25 @@
 # Chromium Bookmark Duplicate Cleaner
 
-Chromium系ブラウザ（Chrome, Vivaldi, Microsoft Edge等）のブックマークから重複を検出し、スッキリ整理するための拡張機能です。
+Chromium系ブラウザ（Chrome, Vivaldi, Microsoft Edge等）のブックマークから重複を検出し、スッキリ整理するための拡張機能です。日本語・英語の2言語表示に対応しています。
 
 ## 特徴
 - **重複の自動検出**: 大量のブックマークから重複しているものをグループごとに一覧表示します。
 - **YouTubeのURL正規化対応**: URLにタイムスタンプ（`t=○○`）やパラメータがついていることで見落とされていた重複も、動画IDを基準にしてしっかり検出します。
-  - YouTube等のURLを綺麗に掃除を実行すると、ブックマーク内のYouTubeのURLから余分なパラメータなどを削除して基本URLに整えることができます。
-- **URL一括置換機能**: 「URLを置換」ボタンから入力パネルを開き、指定した文字列（例：`twitter.com` → `x.com`）の置換候補を一覧プレビューできます。変換したくない項目はチェックを外して保留でき、チェックした項目だけをまとめて置換できます。**【UPDATE v1.3 implementation!】**
+  - 「YouTube等のURLを綺麗に掃除」を実行すると、ブックマーク内のYouTubeのURLから余分なパラメータなどを削除して基本URLに整えることができます。
+- **URL一括置換機能**: 「URLを置換」ボタンから入力パネルを開き、指定した文字列（例：`twitter.com` → `x.com`）の置換候補を一覧プレビューできます。変換したくない項目はチェックを外して保留でき、チェックした項目だけをまとめて置換できます。
 - **安心のバックアップ機能**: 整理・削除・置換を行う前に、現在の全ブックマークをJSON形式で一括バックアップできます。
 - **柔軟な削除・整理**: 
   - チェックを入れた項目だけを手動で削除
   - 各グループで「最新1件だけ残す」などの一括選択ヘルパー
   - 一番古いものを残して他をすべて消す一括自動整理
+- **日英2言語対応**: ブラウザの言語設定に応じて、日本語・英語のUI表示に自動で切り替わります。**【UPDATE v1.4】**
 
 ---
 
 ## 📥 ダウンロード・導入方法
+- **Microsoft Edge アドオンからインストール**：[**Microsoft Edge Add-ons ストアページ**](https://microsoftedge.microsoft.com/addons/detail/chromium-bookmark-duplica/fpgmehocjehioebobloampceafpghanb)
 
-1. 以下のリンクから最新のZIPファイルをダウンロードします。
-   👉 [**bookmark cleaner v1.3.zip をダウンロードする**](https://github.com/MustangTIS/Chromium-bookmark-duplicate-cleaner/releases/download/v1.3/bookmark%20cleaner%20v1.3.zip)
-   （※リリースページは [Releases](https://github.com/MustangTIS/Chromium-bookmark-duplicate-cleaner/releases) から確認できます）
+1. [**Releases ページ**](https://github.com/MustangTIS/Chromium-bookmark-duplicate-cleaner/releases) から最新バージョンのZIPファイルをダウンロードします。
 
 2. ダウンロードしたZIPファイルを**解凍（展開）**します。
    > ⚠️ **注意**: ブラウザがこのフォルダを直接参照して動作するため、**解凍したフォルダは途中で移動・削除しない固定の場所（ドキュメントフォルダ内など）に置いてください。**
@@ -32,7 +32,7 @@ Chromium系ブラウザ（Chrome, Vivaldi, Microsoft Edge等）のブックマ�
 
 ---
 
-詳しくは、 [**マニュアルページ**](https://mustangtis.wjg.jp/apps-manual/bookmark-cleaner/index.html)をご覧下さい。
+詳しくは、 [**マニュアルページ**](https://mustangtis.wjg.jp/apps-manual/bookmark-cleaner/index.html) をご覧ください。
 
 ---
 
